@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Interest Calculator</title>
+    <style>
+        /* Body with Animated Gradient */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(270deg, #6a11cb, #2575fc, #43e97b, #38f9d7);
+            background-size: 800% 800%;
+            animation: gradientBG 15s ease infinite;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Floating Rupees & Dollars */
+        .currency {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatCurrency 10s linear infinite;
+        }
+
+        @keyframes floatCurrency {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            30% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Container */
+        .calculator-container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .calculator-container:hover {
+            transform: scale(1.03);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Form Elements */
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            text-align: left;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106,17,203,0.2);
+        }
+
+        /* Button Styling */
+        button {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Result Styling */
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2575fc;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #result.show {
+            opacity: 1;
+        }
+    </style>
+    <script>
+        function calculateSimpleInterest() {
+            var principal = parseFloat(document.getElementById("principal").value);
+            var rate = parseFloat(document.getElementById("rate").value);
+            var time = parseFloat(document.getElementById("time").value);
+
+            if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
+                document.getElementById("result").innerHTML = "⚠️ Please enter valid numbers!";
+                document.getElementById("result").classList.add("show");
+                return;
+            }
+
+            var interest = (principal * rate * time) / 100;
+            document.getElementById("result").innerHTML = "Simple Interest: ₹" + interest.toFixed(2);
+            document.getElementById("result").classList.add("show");
+        }
+
+        // Generate floating currency icons
+        function createCurrency() {
+            const symbols = ["₹", "$"];
+            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            const currency = document.createElement("div");
+            currency.classList.add("currency");
+            currency.style.left = Math.random() * window.innerWidth + "px";
+            currency.style.animationDuration = (6 + Math.random() * 6) + "s";
+            currency.innerText = symbol;
+            document.body.appendChild(currency);
+
+            setTimeout(() => {
+                currency.remove();
+            }, 12000);
+        }
+
+        setInterval(createCurrency, 1000);
+    </script>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Simple Interest Calculator</h1>
+        <p>Enter details below to calculate simple interest:</p>
+        <form>
+            <label for="principal">Principal Amount:</label>
+            <input type="number" id="principal" placeholder="Enter principal amount">
+
+            <label for="rate">Rate of Interest (%):</label>
+            <input type="number" id="rate" placeholder="Enter rate of interest">
+
+            <label for="time">Time (in years):</label>
+            <input type="number" id="time" placeholder="Enter time in years">
+
+            <button type="button" onclick="calculateSimpleInterest()">Calculate</button>
+        </form>
+
+        <p id="result"></p>
+    </div>
+</body>
+</html>
